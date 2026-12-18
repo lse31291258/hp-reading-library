@@ -124,8 +124,8 @@ export default function Home() {
       {/* 원장님 인사 — 자세한 소개는 /about#teachers */}
       <section className="bg-mist py-20 lg:py-28">
         <div className="container-site grid items-center gap-10 md:grid-cols-[2fr_3fr]">
-          <Reveal className="relative mx-auto aspect-square w-full max-w-sm overflow-hidden rounded-full border-4 border-gold">
-            <Image src={director.photo} alt={`${director.role} ${director.name}`} fill sizes="(max-width: 768px) 80vw, 384px" className="object-cover" />
+          <Reveal className="relative mx-auto aspect-square w-full max-w-xs overflow-hidden rounded-full border-4 border-gold">
+            <Image src={director.photo} alt={`${director.role} ${director.name}`} fill sizes="(max-width: 768px) 80vw, 320px" className="object-cover object-[center_25%]" />
           </Reveal>
           <div>
             <p className="font-display text-sm tracking-widest text-gold">FROM THE DIRECTOR</p>

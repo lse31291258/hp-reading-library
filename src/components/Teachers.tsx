@@ -6,7 +6,7 @@ import { director, teachers, type Person } from "@/data/teachers";
 
 function Avatar({ p }: { p: Person }) {
   if (p.photo)
-    return <Image src={p.photo} alt={`${p.role} ${p.name}`} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />;
+    return <Image src={p.photo} alt={`${p.role} ${p.name}`} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover object-top" />;
   return (
     <div className="flex h-full w-full items-center justify-center bg-night font-display text-5xl text-gold" aria-hidden>
       HP
@@ -21,7 +21,7 @@ export default function Teachers() {
         <SectionTitle eyebrow="OUR TEACHERS" title="원장님 · 선생님 소개" desc="아이 한 명 한 명을 아는 선생님들이 함께 읽습니다." />
 
         <Reveal className="grid items-center overflow-hidden rounded-3xl md:gap-10 bg-white shadow-sm md:grid-cols-[2fr_3fr]">
-          <div className="relative aspect-square md:h-full">
+          <div className="relative aspect-[3/4] md:h-full">
             <Avatar p={director} />
           </div>
           <div className="p-8 md:py-10 md:pr-12 md:pl-0">
