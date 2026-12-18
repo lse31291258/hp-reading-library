@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { footerInfo, footerLinks, siteName } from "@/data/site";
+import { contact, copyrightYear, footerLinks, relatedOrgs, siteName, siteNameEn, slogan } from "@/data/site";
 
 export default function Footer() {
   return (
@@ -13,11 +13,23 @@ export default function Footer() {
           ))}
         </ul>
       </nav>
-      <div className="container-site py-8 text-sm leading-7">
-        <p className="font-display text-base text-gold">{siteName}</p>
-        {footerInfo.lines.map((l) => <p key={l}>{l}</p>)}
-        <p className="mt-3 text-white/40">{footerInfo.copyright}</p>
+      <div className="container-site grid gap-8 py-10 text-sm leading-7 md:grid-cols-[1fr_auto]">
+        <div>
+          <p className="text-base font-bold text-gold">{siteName}</p>
+          <p className="font-display text-xs text-white/40">{siteNameEn}</p>
+          <p className="mt-3">{slogan}</p>
+          <p className="mt-3">
+            상담 전화 <a href={`tel:${contact.phone}`} className="font-bold text-white hover:text-gold">{contact.phone}</a>
+          </p>
+          <p>주소 {contact.address}</p>
+          <p>운영 시간 {contact.hours}</p>
+        </div>
+        <div>
+          <p className="font-bold text-white/90">함께하는 곳</p>
+          <ul>{relatedOrgs.map((o) => <li key={o}>{o}</li>)}</ul>
+        </div>
       </div>
+      <p className="container-site pb-8 text-xs text-white/40">© {copyrightYear} {siteName}</p>
     </footer>
   );
 }

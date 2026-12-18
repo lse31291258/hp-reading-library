@@ -1,67 +1,61 @@
-// 메인 페이지 데이터. TODO 표시된 글자와 이미지를 자료로 바꿔 주세요.
-// 이미지는 public/images 폴더에 넣고 "/images/파일이름.jpg" 형태로 적습니다.
+// 메인 페이지 데이터. 출처: 「행복한 영어 책 읽기」 PDF, 학부모 후기, 2026 성과 홍보물.
 
-export type Banner = { title: string; text: string; image?: string; href?: string };
+export type Banner = { eyebrow: string; title: string; text: string; image?: string; href?: string; cta?: string };
 export const banners: Banner[] = [
-  { title: "[배너 제목 1]", text: "[배너 설명 1]", href: "/courses" },
-  { title: "[배너 제목 2]", text: "[배너 설명 2]", href: "/words" },
-  { title: "[배너 제목 3]", text: "[배너 설명 3]", href: "/quiz" },
+  {
+    eyebrow: "HAPPY ENGLISH READING",
+    title: "영어는 많이 읽는 사람이\n이기는 게임",
+    text: "숙제 지옥도, 레벨테스트도 없이 — 매일 한 시간, 원서를 한글책처럼 편안하게 읽습니다.",
+    image: "/images/library-2.jpg",
+    href: "/about",
+    cta: "교육 철학 보기",
+  },
+  {
+    eyebrow: "2026 RESULTS",
+    title: "8년 동안 해리포터만 다니고\n서울대 갔어요!",
+    text: "2026 서울대학교 합격, 그리고 영어 전교 1등 · 1등급 소식을 전합니다.",
+    image: "/images/library-1.jpg",
+    href: "/results",
+    cta: "성과 보기",
+  },
+  {
+    eyebrow: "REVIEWS",
+    title: "\"영어책도 재밌고,\n해리포터 학원도 재밌어\"",
+    text: "아이들이 직접 하는 말, 학부모님이 직접 쓴 후기를 읽어 보세요.",
+    image: "/images/reading.jpg",
+    href: "/reviews",
+    cta: "후기 읽기",
+  },
 ];
 
-export const intro = {
-  title: "[소개 제목]",
-  text: "[소개 글 — 이 사이트에서 무엇을 배우는지]",
-  videoId: "", // 유튜브 영상 ID (비워 두면 영상 자리만 보임)
-};
-
-export const goals = [
-  { title: "[목표 1] Reading", text: "[설명]", color: "#c9a227" },
-  { title: "[목표 2] Listening", text: "[설명]", color: "#a4282f" },
-  { title: "[목표 3] Speaking", text: "[설명]", color: "#2a6b3f" },
-  { title: "[목표 4] Writing", text: "[설명]", color: "#2c4f8a" },
+// 원장님의 교육 방향 (PDF)
+export const philosophy = [
+  { no: "01", title: "모든 교육의 기본은 독서", text: "한글 독서가 바탕이 되어야 영어 독서도 깊어집니다." },
+  { no: "02", title: "원서를 한글책처럼", text: "영어 원서를 부담 없이, 편안하게 읽는 아이로 키웁니다." },
+  { no: "03", title: "영화를 자막 없이", text: "많이 듣고 많이 읽으면 귀와 눈이 함께 열립니다." },
+  { no: "04", title: "문법·입시는 초5~6부터", text: "읽기의 바다에 충분히 빠진 뒤 문법과 입시를 더해도 늦지 않습니다." },
 ];
 
-// 과정 섹션 4개 (메인의 탭 바와 섹션). 기숙사/레벨 등 원하는 기준으로 바꿔 쓰세요.
-export type Track = {
-  id: string;
-  name: string;
-  color: string;
-  headline: string;
-  talks: string[]; // 말풍선 3개
-  features: { title: string; text: string }[]; // 특징 슬라이더
-  schedule: { time: string; title: string }[]; // 하루 일과 카드
-};
-
-const sampleSchedule = [
-  { time: "08:00", title: "[일과 1]" },
-  { time: "09:00", title: "[일과 2]" },
-  { time: "11:00", title: "[일과 3]" },
-  { time: "13:00", title: "[일과 4]" },
-  { time: "15:00", title: "[일과 5]" },
-  { time: "17:00", title: "[일과 6]" },
-  { time: "19:00", title: "[일과 7]" },
-  { time: "21:00", title: "[일과 8]" },
+// 아이가 직접 말한 영어독서의 장점 (PDF)
+export const benefits = [
+  { title: "문법이 쉬워져요", text: "책을 많이 읽어서 문법이 쉽게 학습되었어요.", color: "#c9a227" },
+  { title: "단어를 외우지 않아도", text: "단어나 숙어를 힘들게 외우지 않아도 문맥으로 이해가 돼요.", color: "#a4282f" },
+  { title: "긴 지문도 저절로", text: "모의고사나 긴 글을 읽을 때 읽으면서 저절로 해석이 돼요.", color: "#2a6b3f" },
+  { title: "Listening", text: "CD를 계속 들어서 원어민의 발음과 속도에 익숙해졌어요.", color: "#2c4f8a" },
+  { title: "Speaking", text: "책 속 대화로 영어권에서 실제로 쓰는 표현을 알게 됐어요.", color: "#7a4a9a" },
+  { title: "Writing", text: "지문을 통해 Writing도 자연스럽게 익혀요.", color: "#b5651d" },
 ];
 
-const make = (id: string, name: string, color: string): Track => ({
-  id,
-  name,
-  color,
-  headline: `[${name} 소개 문구]`,
-  talks: ["[영어 대화 1]", "[영어 대화 2]", "[영어 대화 3]"],
-  features: [1, 2, 3, 4].map((n) => ({ title: `[특징 ${n}]`, text: "[설명]" })),
-  schedule: sampleSchedule,
-});
-
-export const tracks: Track[] = [
-  make("track1", "Track 1", "#a4282f"),
-  make("track2", "Track 2", "#2a6b3f"),
-  make("track3", "Track 3", "#2c4f8a"),
-  make("track4", "Track 4", "#c9a227"),
+// 하루 한 시간 독서 프로세스 (후기·학습 기록에서 정리)
+export const dailyProcess = [
+  { time: "STEP 1", title: "레벨에 맞는 책 추천" },
+  { time: "STEP 2", title: "집중듣기 (음원 + 눈으로 따라가기)" },
+  { time: "STEP 3", title: "쉐도우 리딩 · 소리 내어 읽기" },
+  { time: "STEP 4", title: "책 읽기 (음원 없이 혼자)" },
+  { time: "STEP 5", title: "Writing · 책 내용 요약" },
+  { time: "STEP 6", title: "Retelling · 북토킹" },
+  { time: "STEP 7", title: "AR 테스트" },
+  { time: "STEP 8", title: "흘려듣기 · 영화 보기" },
 ];
 
-export const news = [
-  { title: "[소식 1]", date: "2026-01-01", href: "/daily" },
-  { title: "[소식 2]", date: "2026-01-01", href: "/daily" },
-  { title: "[소식 3]", date: "2026-01-01", href: "/daily" },
-];
+export const promises = ["숙제 지옥 없음", "레벨테스트 부담 없음", "영어공부 + 독서 습관 + 문해력", "문법 · 방학특강 병행", "수능 — 책보다 긴 지문은 없다"];

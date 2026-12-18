@@ -26,14 +26,15 @@ export default function BannerSlider({ items }: { items: Banner[] }) {
             className="relative flex h-[420px] w-full shrink-0 items-center lg:h-[560px]"
             style={b.image ? { backgroundImage: `url(${b.image})`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}
           >
-            {!b.image && <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_40%,rgba(201,162,39,.35),transparent_55%)]" />}
+            <div className="absolute inset-0 bg-gradient-to-r from-night/95 via-night/75 to-night/30" />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_25%_40%,rgba(201,162,39,.25),transparent_50%)]" />
             <div className="container-site relative">
-              <p className="font-display text-sm tracking-[.3em] text-gold">WELCOME</p>
-              <h2 className="mt-3 font-display text-4xl font-bold lg:text-6xl">{b.title}</h2>
-              <p className="mt-4 max-w-xl text-white/80">{b.text}</p>
+              <p className="font-display text-sm tracking-[.3em] text-gold">{b.eyebrow}</p>
+              <h2 className="mt-3 whitespace-pre-line text-3xl font-bold leading-tight lg:text-5xl">{b.title}</h2>
+              <p className="mt-5 max-w-xl text-white/80">{b.text}</p>
               {b.href && (
                 <Link href={b.href} tabIndex={idx === i ? 0 : -1} className="mt-8 inline-block rounded-full bg-gold px-6 py-3 font-bold text-night">
-                  Learn more →
+                  {b.cta ?? "자세히 보기"} →
                 </Link>
               )}
             </div>

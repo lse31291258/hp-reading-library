@@ -1,49 +1,60 @@
-// 메인 페이지 — 원본 구조: 배너 → 소개 영상 → 목표 4개(지그재그) → 과정 탭 바 → 과정 섹션 4개 → 소식 카드
+// 메인 페이지 — 배너 → 교육 방향 4가지 → 영어독서의 장점(지그재그) → 하루 한 시간 → 2026 성과 → 후기 → 시설 → 소식 → 상담
+import Image from "next/image";
 import Link from "next/link";
 import BannerSlider from "@/components/BannerSlider";
 import CardSlider from "@/components/CardSlider";
-import ImageSlot from "@/components/ImageSlot";
 import Reveal from "@/components/Reveal";
 import SectionTitle from "@/components/SectionTitle";
 import Timeline from "@/components/Timeline";
-import { banners, goals, intro, news, tracks } from "@/data/home";
+import { banners, benefits, dailyProcess, philosophy, promises } from "@/data/home";
+import { gallery, headline2026, news, results2026 } from "@/data/pages";
+import { reviews } from "@/data/reviews";
+import { contact } from "@/data/site";
 
 export default function Home() {
   return (
     <>
       <BannerSlider items={banners} />
 
-      {/* 소개 영상 */}
+      {/* 약속 띠 */}
+      <section className="border-b border-line bg-parchment">
+        <ul className="container-site flex flex-wrap justify-center gap-x-8 gap-y-2 py-5 text-sm font-medium">
+          {promises.map((p) => <li key={p}>✦ {p}</li>)}
+        </ul>
+      </section>
+
+      {/* 교육 방향 */}
       <section className="py-20 lg:py-28">
-        <div className="container-site text-center">
-          <SectionTitle en={intro.title} ko={intro.text} />
-          <div className="mx-auto aspect-video max-w-3xl overflow-hidden rounded-2xl bg-mist">
-            {intro.videoId ? (
-              <iframe
-                className="h-full w-full"
-                src={`https://www.youtube-nocookie.com/embed/${intro.videoId}`}
-                title="소개 영상"
-                allow="accelerometer; encrypted-media; picture-in-picture"
-                allowFullScreen
-              />
-            ) : (
-              <div className="grid h-full place-items-center border-2 border-dashed border-line text-ink/40">영상 자리</div>
-            )}
-          </div>
+        <div className="container-site">
+          <SectionTitle eyebrow="OUR PHILOSOPHY" title="행복한 영어 책 읽기" desc="재미있고 쉽게, 영어를 잘할 수 있는 길이 있습니다." />
+          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {philosophy.map((p) => (
+              <li key={p.no}>
+                <Reveal className="h-full rounded-2xl border border-line p-7">
+                  <p className="font-display text-3xl font-bold text-gold">{p.no}</p>
+                  <h3 className="mt-3 text-lg font-bold">{p.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-ink/70">{p.text}</p>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      {/* 목표 4개 — 좌우 지그재그 */}
-      <section className="bg-parchment py-20 lg:py-28">
+      {/* 영어독서의 장점 — 좌우 지그재그 */}
+      <section className="bg-mist py-20 lg:py-28">
         <div className="container-site">
-          <SectionTitle en="Our Goals" ko="[목표 영역 설명]" />
-          <ul className="space-y-6">
-            {goals.map((g, i) => (
+          <SectionTitle eyebrow="FROM OUR STUDENTS" title="아이가 직접 말한 영어독서의 장점" />
+          <ul className="space-y-5">
+            {benefits.map((g, i) => (
               <li key={g.title} className={`flex ${i % 2 ? "justify-end" : "justify-start"}`}>
-                <Reveal className="w-full md:w-1/2">
-                  <div className="rounded-2xl bg-white p-8 shadow-sm">
-                    <h3 className="font-display text-xl font-bold" style={{ color: g.color }}>{g.title}</h3>
-                    <p className="mt-2 text-ink/70">{g.text}</p>
+                <Reveal className="w-full md:w-[55%]">
+                  <div className="flex gap-5 rounded-2xl bg-white p-6 shadow-sm">
+                    <span className="font-display text-2xl font-bold" style={{ color: g.color }}>{String(i + 1).padStart(2, "0")}</span>
+                    <div>
+                      <h3 className="text-lg font-bold" style={{ color: g.color }}>{g.title}</h3>
+                      <p className="mt-1 text-ink/70">💬 {g.text}</p>
+                    </div>
                   </div>
                 </Reveal>
               </li>
@@ -52,81 +63,99 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 과정 탭 바 — 스크롤해도 위에 붙어 있음 */}
-      <nav aria-label="과정 바로가기" className="sticky top-[68px] z-30 border-b border-line bg-white/95 backdrop-blur lg:top-[84px]">
-        <ul className="container-site grid grid-cols-4">
-          {tracks.map((t) => (
-            <li key={t.id}>
-              <a href={`#${t.id}`} className="block py-4 text-center font-display text-sm font-bold" style={{ color: t.color }}>
-                {t.name}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
-      {/* 과정 섹션 4개 — 같은 틀 반복 */}
-      {tracks.map((t) => (
-        <section key={t.id} id={t.id} className="scroll-mt-40">
-          <div className="py-20 text-white" style={{ background: `linear-gradient(135deg, ${t.color}, #141a2e)` }}>
-            <Reveal className="container-site">
-              <p className="font-display tracking-[.3em] text-white/60">{t.name}</p>
-              <h3 className="mt-2 font-display text-3xl font-bold lg:text-5xl">{t.headline}</h3>
-            </Reveal>
+      {/* 하루 한 시간 */}
+      <section className="py-20 lg:py-28">
+        <div className="container-site">
+          <SectionTitle eyebrow="ONE HOUR A DAY" title="매일 한 시간, 이렇게 읽어요" desc="아이 수준과 성향에 맞춰 선생님이 과정을 조절합니다." />
+          <Timeline items={dailyProcess} color="#c9a227" />
+          <div className="mt-10 text-center">
+            <Link href="/program" className="inline-block rounded-full border-2 border-gold px-6 py-3 font-bold text-ink">프로그램 자세히 보기 →</Link>
           </div>
+        </div>
+      </section>
 
-          <div className="bg-mist py-16">
-            <div className="container-site space-y-4">
-              {t.talks.map((talk, i) => (
-                <Reveal key={i} className={`flex ${i % 2 ? "justify-end" : ""}`}>
-                  <p className="max-w-md rounded-3xl bg-white px-6 py-4 shadow-sm">💬 {talk}</p>
-                </Reveal>
-              ))}
-            </div>
-            <div className="container-site mt-12">
-              <CardSlider>
-                {t.features.map((f) => (
-                  <div key={f.title} className="rounded-xl bg-white p-6">
-                    <ImageSlot ratio="aspect-[16/9]" />
-                    <h4 className="mt-4 font-bold">{f.title}</h4>
-                    <p className="text-sm text-ink/60">{f.text}</p>
-                  </div>
-                ))}
-              </CardSlider>
-            </div>
+      {/* 2026 성과 */}
+      <section className="bg-night py-20 text-white lg:py-28">
+        <div className="container-site">
+          <SectionTitle eyebrow="2026 RESULTS" title={headline2026.title} light />
+          <Reveal className="mx-auto max-w-2xl rounded-3xl border border-gold/50 bg-white/5 p-8 text-center">
+            <p className="text-white/60">{headline2026.school} · {headline2026.name}</p>
+            <p className="mt-3 text-2xl font-bold text-gold lg:text-3xl">&ldquo;{headline2026.quote}&rdquo;</p>
+          </Reveal>
+          <ul className="mx-auto mt-8 grid max-w-3xl gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {results2026.map((r) => (
+              <li key={r.school} className="rounded-xl bg-white/10 px-5 py-4">
+                <p className="text-sm text-white/60">🏅 {r.school} · {r.name}</p>
+                <p className="mt-1 font-bold text-gold">{r.result}</p>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-10 text-center">
+            <Link href="/results" className="inline-block rounded-full bg-gold px-6 py-3 font-bold text-night">성과 더 보기 →</Link>
           </div>
+        </div>
+      </section>
 
-          <div className="py-16">
-            <div className="container-site">
-              <h4 className="mb-6 text-center font-display text-2xl font-bold">A Day at School</h4>
-              <Timeline items={t.schedule} color={t.color} />
-              <div className="mt-10 text-center">
-                <Link href="/courses" className="inline-block rounded-full border-2 px-6 py-3 font-bold" style={{ borderColor: t.color, color: t.color }}>
-                  자세히 보기 →
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-      ))}
-
-      {/* 소식 카드 3개 */}
+      {/* 학부모 후기 */}
       <section className="bg-parchment py-20 lg:py-28">
         <div className="container-site">
-          <SectionTitle en="News" ko="[소식 영역 설명]" />
+          <SectionTitle eyebrow="REVIEWS" title="학부모님 후기" desc="학부모님이 직접 써 주신 글입니다." />
+          <CardSlider>
+            {reviews.map((r) => (
+              <Link key={r.id} href={`/reviews/${r.id}`} className="flex h-full flex-col rounded-2xl bg-white p-6 shadow-sm transition hover:-translate-y-1">
+                {r.level && <p className="mb-2 inline-block self-start rounded-full bg-gold-light px-3 py-1 text-xs font-bold">{r.level}</p>}
+                <h3 className="font-bold leading-snug">{r.title}</h3>
+                <p className="mt-3 line-clamp-4 flex-1 text-sm leading-6 text-ink/70">{r.body[0]}</p>
+                <p className="mt-4 text-xs text-ink/50">{r.who}</p>
+              </Link>
+            ))}
+          </CardSlider>
+        </div>
+      </section>
+
+      {/* 시설 */}
+      <section className="py-20 lg:py-28">
+        <div className="container-site">
+          <SectionTitle eyebrow="OUR LIBRARY" title="책으로 가득한 공간" desc="레벨별로 정리된 원서와 혼자 집중할 수 있는 개인 열람석" />
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:grid-rows-2">
+            {gallery.slice(0, 5).map((g, i) => (
+              <div key={g.src} className={`relative overflow-hidden rounded-xl ${i === 0 ? "col-span-2 row-span-2 aspect-square md:aspect-auto" : "aspect-[4/3]"}`}>
+                <Image src={g.src} alt={g.alt} fill sizes="(max-width: 768px) 50vw, 25vw" className="object-cover" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 소식 */}
+      <section className="bg-mist py-20 lg:py-28">
+        <div className="container-site">
+          <SectionTitle eyebrow="NEWS" title="소식" />
           <ul className="grid gap-6 md:grid-cols-3">
             {news.map((n) => (
-              <li key={n.title}>
-                <Link href={n.href} className="block overflow-hidden rounded-2xl bg-white shadow-sm transition hover:-translate-y-1">
-                  <ImageSlot className="rounded-none" />
+              <li key={n.id}>
+                <Link href="/news" className="block overflow-hidden rounded-2xl bg-white shadow-sm transition hover:-translate-y-1">
+                  <div className="relative aspect-[4/3]">
+                    <Image src={n.image} alt="" fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
+                  </div>
                   <div className="p-5">
                     <p className="font-bold">{n.title}</p>
-                    <p className="mt-1 text-sm text-ink/50">{n.date}</p>
+                    <p className="mt-1 line-clamp-2 text-sm text-ink/60">{n.text}</p>
                   </div>
                 </Link>
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      {/* 상담 */}
+      <section className="bg-gold py-16 text-center text-night">
+        <div className="container-site">
+          <p className="text-2xl font-bold lg:text-3xl">우리 아이에게 맞는 책, 상담으로 시작하세요</p>
+          <a href={`tel:${contact.phone}`} className="mt-6 inline-block rounded-full bg-night px-8 py-4 text-lg font-bold text-gold">
+            📞 {contact.phone}
+          </a>
         </div>
       </section>
     </>

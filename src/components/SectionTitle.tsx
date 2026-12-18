@@ -1,8 +1,9 @@
-export default function SectionTitle({ en, ko, light = false }: { en: string; ko?: string; light?: boolean }) {
+export default function SectionTitle({ eyebrow, title, desc, light = false }: { eyebrow?: string; title: string; desc?: string; light?: boolean }) {
   return (
     <div className="mb-10 text-center">
-      <h2 className={`font-display text-3xl font-bold lg:text-4xl ${light ? "text-gold" : "text-ink"}`}>{en}</h2>
-      {ko && <p className={`mt-2 ${light ? "text-white/70" : "text-ink/60"}`}>{ko}</p>}
+      {eyebrow && <p className="font-display text-xs tracking-[.3em] text-gold">{eyebrow}</p>}
+      <h2 className={`mt-2 text-2xl font-bold lg:text-4xl ${light ? "text-white" : "text-ink"}`}>{title}</h2>
+      {desc && <p className={`mt-3 ${light ? "text-white/70" : "text-ink/60"}`}>{desc}</p>}
     </div>
   );
 }

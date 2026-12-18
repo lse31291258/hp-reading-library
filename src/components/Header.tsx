@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { mainNav, siteName } from "@/data/site";
+import { mainNav, siteName, siteNameEn } from "@/data/site";
 
 export default function Header() {
   const pathname = usePathname();
@@ -27,8 +27,9 @@ export default function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 bg-night text-white shadow">
       <div className="container-site flex h-16 items-center justify-between lg:h-20">
-        <Link href="/" className="font-display text-lg font-bold tracking-wide text-gold lg:text-xl">
-          {siteName}
+        <Link href="/" className="leading-tight">
+          <span className="block text-base font-bold text-gold lg:text-lg">{siteName}</span>
+          <span className="block font-display text-[10px] tracking-wider text-white/50">{siteNameEn}</span>
         </Link>
 
         <nav aria-label="메인 메뉴" className="hidden lg:block">
@@ -39,10 +40,10 @@ export default function Header() {
                 <li key={m.href}>
                   <Link
                     href={m.href}
-                    className={`group flex flex-col items-center rounded px-3 py-1 text-sm transition hover:text-gold ${active ? "text-gold" : ""}`}
+                    className={`group flex flex-col items-center rounded px-4 py-1 transition hover:text-gold ${active ? "text-gold" : ""}`}
                   >
-                    <span className="font-display">{m.label}</span>
-                    <span className="text-[11px] text-white/50 group-hover:text-gold/80">{m.sub}</span>
+                    <span className="font-medium">{m.label}</span>
+                    <span className="font-display text-[10px] tracking-wider text-white/50 group-hover:text-gold/80">{m.sub}</span>
                   </Link>
                 </li>
               );
@@ -78,8 +79,8 @@ export default function Header() {
               {mainNav.map((m) => (
                 <li key={m.href}>
                   <Link href={m.href} onClick={() => setOpen(false)} className="block rounded px-3 py-3 hover:bg-white/10">
-                    <span className="font-display text-gold">{m.label}</span>
-                    <span className="ml-2 text-sm text-white/60">{m.sub}</span>
+                    <span className="font-medium text-gold">{m.label}</span>
+                    <span className="ml-2 font-display text-xs text-white/50">{m.sub}</span>
                   </Link>
                 </li>
               ))}

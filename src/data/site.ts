@@ -1,38 +1,39 @@
-// 사이트 전체에서 쓰는 메뉴·푸터·퀵메뉴 데이터
-// 글자를 바꾸려면 이 파일만 고치면 됩니다.
+// 사이트 전체에서 쓰는 이름·메뉴·연락처. 글자를 바꾸려면 이 파일만 고치면 됩니다.
 
 export type NavItem = { label: string; sub: string; href: string };
 
-export const siteName = "Hogwarts English"; // TODO: 사이트 이름
+export const siteName = "해리포터 읽는 영어도서관";
+export const siteNameEn = "Harry Potter Reading English Library";
+export const copyrightYear = 2026;
+export const slogan = "영어는 많이 읽는 사람이 이기는 게임";
+
+export const contact = {
+  // TODO 확인: 광고물에는 "T.501-2128"로 되어 있어 부산 지역번호 051을 붙였습니다.
+  phone: "051-501-2128",
+  address: "[주소를 알려주세요]",
+  hours: "[운영 시간을 알려주세요]",
+};
 
 export const mainNav: NavItem[] = [
-  { label: "About", sub: "사이트 소개", href: "/about" },
-  { label: "Guide", sub: "공부 방법", href: "/guide" },
-  { label: "Courses", sub: "레벨별 코스", href: "/courses" },
-  { label: "Map", sub: "장소로 배우는 영어", href: "/map" },
-  { label: "Words", sub: "단어장", href: "/words" },
-  { label: "Daily", sub: "오늘의 문장", href: "/daily" },
-  { label: "Quiz", sub: "영어 퀴즈", href: "/quiz" },
-  { label: "Sorting", sub: "기숙사 배정 테스트", href: "/sorting" },
+  { label: "소개", sub: "About", href: "/about" },
+  { label: "프로그램", sub: "Program", href: "/program" },
+  { label: "성과", sub: "Results", href: "/results" },
+  { label: "학부모 후기", sub: "Reviews", href: "/reviews" },
+  { label: "소식", sub: "News", href: "/news" },
+  { label: "상담 안내", sub: "Contact", href: "/contact" },
 ];
 
 export const quickMenu: NavItem[] = [
-  { label: "Words", sub: "단어장", href: "/words" },
-  { label: "Quiz", sub: "퀴즈", href: "/quiz" },
-  { label: "Daily", sub: "오늘의 문장", href: "/daily" },
-  { label: "Sorting", sub: "배정 테스트", href: "/sorting" },
+  { label: "상담", sub: "전화하기", href: `tel:${contact.phone}` },
+  { label: "후기", sub: "학부모 후기", href: "/reviews" },
+  { label: "성과", sub: "2026 결과", href: "/results" },
+  { label: "오시는 길", sub: "위치", href: "/contact" },
 ];
 
-export const footerLinks: NavItem[] = [
-  { label: "About", sub: "", href: "/about" },
-  { label: "Guide", sub: "", href: "/guide" },
-  { label: "Courses", sub: "", href: "/courses" },
-  { label: "Words", sub: "", href: "/words" },
-  { label: "Quiz", sub: "", href: "/quiz" },
-];
+export const footerLinks: NavItem[] = mainNav;
 
-export const footerInfo = {
-  // TODO: 운영자 정보
-  lines: ["[운영자 / 연락처 자리]", "[저작권·출처 안내 자리]"],
-  copyright: `© ${new Date().getFullYear()} ${siteName}`,
-};
+export const relatedOrgs = [
+  // TODO 확인: 자료(후기, 명함)에서 찾은 관련 기관입니다. 넣을지, 어떻게 적을지 알려주세요.
+  "리더모아",
+  "한국영어읽기클리닉 (ERCK)",
+];

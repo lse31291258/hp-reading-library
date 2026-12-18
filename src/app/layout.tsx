@@ -5,14 +5,14 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import QuickMenu from "@/components/QuickMenu";
 import TopButton from "@/components/TopButton";
-import { siteName } from "@/data/site";
+import { siteName, slogan } from "@/data/site";
 
 const noto = Noto_Sans_KR({ variable: "--font-noto", subsets: ["latin"], weight: ["400", "500", "700"] });
 const cinzel = Cinzel({ variable: "--font-cinzel", subsets: ["latin"], weight: ["600", "700"] });
 
 export const metadata: Metadata = {
   title: { default: siteName, template: `%s | ${siteName}` },
-  description: "[사이트 설명]", // TODO
+  description: `${siteName} — ${slogan}. 숙제 지옥도 레벨테스트도 없이, 매일 한 시간 원서를 읽는 영어도서관입니다.`,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
