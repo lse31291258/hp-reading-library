@@ -6,6 +6,8 @@ import CardSlider from "@/components/CardSlider";
 import Reveal from "@/components/Reveal";
 import SectionTitle from "@/components/SectionTitle";
 import { director } from "@/data/teachers";
+import LearningMethod from "@/components/LearningMethod";
+import Textbooks from "@/components/Textbooks";
 import Timeline from "@/components/Timeline";
 import { banners, benefits, dailyProcess, philosophy, promises } from "@/data/home";
 import { gallery, headline2026, news, results2026 } from "@/data/pages";
@@ -74,6 +76,10 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* 학습 방식 · 자체 제작 교재 (자세한 내용은 /program) */}
+      <LearningMethod />
+      <Textbooks />
 
       {/* 2026 성과 */}
       <section className="bg-night py-20 text-white lg:py-28">

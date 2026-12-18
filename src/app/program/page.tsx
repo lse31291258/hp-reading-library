@@ -7,8 +7,8 @@ import Tabs from "@/components/Tabs";
 import Timeline from "@/components/Timeline";
 import { dailyProcess } from "@/data/home";
 import { stages } from "@/data/pages";
-import { learningSteps, stepGroups, textbookPoints, textbooks } from "@/data/program";
-import Reveal from "@/components/Reveal";
+import LearningMethod from "@/components/LearningMethod";
+import Textbooks from "@/components/Textbooks";
 
 export const metadata: Metadata = { title: "프로그램" };
 
@@ -42,51 +42,8 @@ export default function ProgramPage() {
           />
         </div>
       </section>
-      <section id="method" className="scroll-mt-24 bg-mist py-20">
-        <div className="container-site">
-          <SectionTitle eyebrow="HOW WE LEARN" title="학습 방식 13단계" desc="진단부터 칭찬까지, 한 권의 책을 이렇게 읽습니다." />
-          <div className="relative mx-auto mb-12 aspect-[1098/595] max-w-4xl overflow-hidden rounded-2xl shadow-md">
-            <Image src="/images/learning-steps.jpg" alt="학습 방식 13단계: SR Test, Making a Plan, Listening, Shadow Reading, Writing, Vocabulary, Dictation, Fast Reading, Book Talking, AR Quiz, Book Bank, Articles, Points" fill sizes="(max-width: 896px) 100vw, 896px" className="object-cover" />
-          </div>
-          <ul className="mb-6 flex flex-wrap justify-center gap-3 text-sm">
-            {Object.values(stepGroups).map((g) => (
-              <li key={g.label} className={`rounded-full px-4 py-1.5 font-bold ${g.bg}`} style={{ color: g.color }}>● {g.label}</li>
-            ))}
-          </ul>
-          <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {learningSteps.map((s) => {
-              const g = stepGroups[s.group];
-              return (
-                <Reveal key={s.no} className={`rounded-2xl p-5 ${g.bg}`}>
-                  <p className="font-display text-sm font-bold" style={{ color: g.color }}>STEP {s.no}</p>
-                  <h3 className="mt-1 font-display text-lg font-bold">{s.en}</h3>
-                  <p className="text-sm font-bold text-ink/70">{s.ko}</p>
-                  <p className="mt-2 text-sm text-ink/70">{s.text}</p>
-                </Reveal>
-              );
-            })}
-          </ol>
-        </div>
-      </section>
-      <section id="textbooks" className="scroll-mt-24 py-20">
-        <div className="container-site">
-          <SectionTitle eyebrow="OUR TEXTBOOKS" title="학원 자체 제작 교재" desc="아이들의 첫 영어책 읽기를 위해 직접 만든 교재입니다." />
-          <ul className="mb-10 flex flex-wrap justify-center gap-3">
-            {textbookPoints.map((p) => <li key={p} className="rounded-full bg-night px-4 py-2 text-sm text-gold">✦ {p}</li>)}
-          </ul>
-          <ul className="mx-auto grid max-w-4xl gap-8 md:grid-cols-2">
-            {textbooks.map((b) => (
-              <Reveal key={b.title} className="text-center">
-                <div className="flex h-96 items-end justify-center">
-                  <Image src={b.image} alt={`${b.title} 표지`} width={b.width} height={b.height} sizes="320px" className="max-h-96 w-auto rounded-lg shadow-xl ring-1 ring-line" />
-                </div>
-                <h3 className="mt-5 text-xl font-bold">{b.title}</h3>
-                <p className="mx-auto mt-2 max-w-xs text-ink/70">{b.desc}</p>
-              </Reveal>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <LearningMethod />
+      <Textbooks />
       <section className="bg-parchment py-20">
         <div className="container-site">
           <SectionTitle eyebrow="ONE HOUR A DAY" title="하루 한 시간 독서 과정" desc="음원 듣기부터 요약과 말하기까지, 한 권을 깊게 읽습니다." />
