@@ -5,6 +5,7 @@ import BannerSlider from "@/components/BannerSlider";
 import CardSlider from "@/components/CardSlider";
 import Reveal from "@/components/Reveal";
 import SectionTitle from "@/components/SectionTitle";
+import { director } from "@/data/teachers";
 import Timeline from "@/components/Timeline";
 import { banners, benefits, dailyProcess, philosophy, promises } from "@/data/home";
 import { gallery, headline2026, news, results2026 } from "@/data/pages";
@@ -114,6 +115,22 @@ export default function Home() {
       </section>
 
       {/* 시설 */}
+      {/* 원장님 인사 — 자세한 소개는 /about#teachers */}
+      <section className="bg-mist py-20 lg:py-28">
+        <div className="container-site grid items-center gap-10 md:grid-cols-[2fr_3fr]">
+          <Reveal className="relative mx-auto aspect-square w-full max-w-sm overflow-hidden rounded-full border-4 border-gold">
+            <Image src={director.photo} alt={`${director.role} ${director.name}`} fill sizes="(max-width: 768px) 80vw, 384px" className="object-cover" />
+          </Reveal>
+          <div>
+            <p className="font-display text-sm tracking-widest text-gold">FROM THE DIRECTOR</p>
+            <h2 className="mt-2 text-3xl font-bold">원장님 인사</h2>
+            <blockquote className="mt-6 text-lg leading-8 text-ink/80">&ldquo;{director.message}&rdquo;</blockquote>
+            <p className="mt-4 font-bold">— {director.role} {director.name}</p>
+            <Link href="/about#teachers" className="mt-8 inline-block rounded-full bg-night px-6 py-3 font-bold text-gold">원장님 · 선생님 소개 보기 →</Link>
+          </div>
+        </div>
+      </section>
+
       <section className="py-20 lg:py-28">
         <div className="container-site">
           <SectionTitle eyebrow="OUR LIBRARY" title="책으로 가득한 공간" desc="레벨별로 정리된 원서와 혼자 집중할 수 있는 개인 열람석" />

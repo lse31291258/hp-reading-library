@@ -1,9 +1,10 @@
-// 소개 — 교육 철학, 다른 점, 공간
+// 소개 — 교육 철학, 원장님·선생님, 다른 점, 공간
 import type { Metadata } from "next";
 import Image from "next/image";
 import Reveal from "@/components/Reveal";
 import SectionTitle from "@/components/SectionTitle";
 import SubVisual from "@/components/SubVisual";
+import Teachers from "@/components/Teachers";
 import { philosophy, promises } from "@/data/home";
 import { gallery } from "@/data/pages";
 import { slogan } from "@/data/site";
@@ -51,6 +52,8 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      <Teachers />
 
       <section className="bg-night py-20 text-white">
         <div className="container-site">
