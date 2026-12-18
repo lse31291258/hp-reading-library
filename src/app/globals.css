@@ -1,26 +1,28 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* 색상·글꼴 설정: 여기 값만 바꾸면 사이트 전체에 반영됩니다. */
+@theme {
+  --color-ink: #1b2440;        /* 기본 글자, 남색 */
+  --color-night: #141a2e;      /* 어두운 배경 */
+  --color-gold: #c9a227;       /* 주 강조색 */
+  --color-gold-light: #f3e3a8;
+  --color-parchment: #f7f1e3;  /* 양피지 배경 */
+  --color-mist: #efece4;       /* 연한 회색 배경 */
+  --color-line: #ddd6c4;
+  --font-sans: var(--font-noto), system-ui, sans-serif;
+  --font-display: var(--font-cinzel), Georgia, serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+html { scroll-behavior: smooth; }
+body { color: var(--color-ink); background: #fff; }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+/* 본문 폭 1084px 가운데 정렬 (원본 .cont-sp) */
+.container-site { width: 100%; max-width: 1084px; margin: 0 auto; padding: 0 20px; }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* 스크롤하면 나타나는 효과 */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
 }

@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hogwarts English (가제)
 
-## Getting Started
+해리포터를 주제로 한 영어 학습 홈페이지입니다. Next.js(App Router), TypeScript, Tailwind CSS로 만들었습니다.
 
-First, run the development server:
+## 실행
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # 배포 전 확인
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 자료 넣는 곳
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| 바꿀 것 | 파일 |
+|---|---|
+| 사이트 이름, 메뉴, 퀵메뉴, 푸터 | `src/data/site.ts` |
+| 메인 페이지 (배너, 소개 영상, 목표, 과정 4개, 소식) | `src/data/home.ts` |
+| 하위 페이지 (소개, 가이드, 코스, 지도, 단어, 오늘의 문장, 퀴즈, 배정 테스트) | `src/data/pages.ts` |
+| 이미지 | `public/images/` 에 넣고 데이터에 `"/images/파일이름.jpg"` 로 적기 |
+| 색상, 글꼴 | `src/app/globals.css` 의 `@theme` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`[ ]` 로 감싼 글자는 모두 자리표시입니다.
 
-## Learn More
+## 페이지 구성
 
-To learn more about Next.js, take a look at the following resources:
+| 주소 | 내용 | 참고한 구조 |
+|---|---|---|
+| `/` | 메인 | 배너 슬라이더, 소개 영상, 목표 지그재그, 과정 탭 바, 과정 섹션 4개, 소식 카드 |
+| `/about` | 사이트 소개 | 배경색이 바뀌는 섹션 7개 |
+| `/guide` | 공부 방법 | 이미지와 설명이 좌우로 번갈아 나오는 단계 |
+| `/courses` | 레벨별 코스 | 탭 + 목표 목록 |
+| `/map` | 장소로 배우는 영어 | 검색줄, 지도, 목록 |
+| `/words`, `/words/[id]` | 단어장 | 표 + 페이지 번호, 상세 + 이전/목록/다음 |
+| `/daily` | 오늘의 문장 | 카드 목록 |
+| `/quiz` | 영어 퀴즈 | 단계 4개 + 아코디언 |
+| `/sorting` | 기숙사 배정 테스트 | 입력 폼 + 결과 |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 저작권
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+해리포터의 책 본문, 영화 장면·스틸, 공식 로고와 글꼴은 저작권·상표권이 있습니다. 직접 쓴 글과 직접 만들었거나 사용이 허락된 이미지만 넣어 주세요.
 
-## Deploy on Vercel
+## 배포 (Vercel)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+GitHub에 올린 뒤 Vercel에서 **Add New → Project**로 이 저장소를 가져오면 됩니다. 설정은 기본값 그대로 두면 됩니다.
