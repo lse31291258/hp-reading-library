@@ -17,7 +17,7 @@ export const contact = {
 // 블로그 · 카카오톡 채널 주소. 비워 두면 해당 버튼이 사이트에 보이지 않습니다.
 export const links = {
   // 네이버 블로그 주소 (예: "https://blog.naver.com/아이디")
-  blog: "",
+  blog: "https://blog.naver.com/readmore_",
   // 카카오톡 채널 주소 (예: "https://pf.kakao.com/_AbCdE"). 채팅 주소는 자동으로 만들어집니다.
   kakaoChannel: "",
 };
