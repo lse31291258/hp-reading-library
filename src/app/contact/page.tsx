@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Accordion from "@/components/Accordion";
 import SectionTitle from "@/components/SectionTitle";
 import SubVisual from "@/components/SubVisual";
+import ContactActions from "@/components/ContactActions";
 import { contact } from "@/data/site";
 
 export const metadata: Metadata = { title: "상담 안내" };
@@ -43,6 +44,10 @@ export default function ContactPage() {
         </div>
       </section>
       <section className="bg-night py-16 text-white">
+        <div className="container-site mb-10 text-center">
+          <p className="mb-6 text-xl font-bold">편하신 방법으로 상담하세요</p>
+          <ContactActions dark />
+        </div>
         <div className="container-site grid gap-6 md:grid-cols-3">
           <div className="rounded-2xl border border-white/15 p-6">
             <p className="text-sm text-white/50">상담 전화</p>

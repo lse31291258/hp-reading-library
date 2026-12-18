@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import SubVisual from "@/components/SubVisual";
 import { news } from "@/data/pages";
+import { links } from "@/data/site";
 
 export const metadata: Metadata = { title: "소식" };
 
@@ -24,6 +25,13 @@ export default function NewsPage() {
             </li>
           ))}
         </ul>
+        {links.blog && (
+          <div className="container-site mt-12 text-center">
+            <a href={links.blog} target="_blank" rel="noopener noreferrer" className="inline-block rounded-full bg-[#03C75A] px-7 py-4 font-bold text-white">
+              네이버 블로그에서 더 많은 소식 보기 →
+            </a>
+          </div>
+        )}
       </section>
     </>
   );

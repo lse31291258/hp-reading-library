@@ -9,7 +9,7 @@ import Timeline from "@/components/Timeline";
 import { banners, benefits, dailyProcess, philosophy, promises } from "@/data/home";
 import { gallery, headline2026, news, results2026 } from "@/data/pages";
 import { reviews } from "@/data/reviews";
-import { contact } from "@/data/site";
+import ContactActions from "@/components/ContactActions";
 
 export default function Home() {
   return (
@@ -153,9 +153,7 @@ export default function Home() {
       <section className="bg-gold py-16 text-center text-night">
         <div className="container-site">
           <p className="text-2xl font-bold lg:text-3xl">우리 아이에게 맞는 책, 상담으로 시작하세요</p>
-          <a href={`tel:${contact.phone}`} className="mt-6 inline-block rounded-full bg-night px-8 py-4 text-lg font-bold text-gold">
-            📞 {contact.phone}
-          </a>
+          <div className="mt-6"><ContactActions /></div>
         </div>
       </section>
     </>

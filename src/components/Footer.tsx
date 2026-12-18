@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { contact, copyrightYear, footerLinks, relatedOrgs, siteName, siteNameEn, slogan } from "@/data/site";
+import { contact, copyrightYear, footerLinks, kakaoChatUrl, links, relatedOrgs, siteName, siteNameEn, slogan } from "@/data/site";
 
 export default function Footer() {
   return (
@@ -23,6 +23,12 @@ export default function Footer() {
           </p>
           <p>주소 {contact.address}</p>
           <p>운영 시간 {contact.hours}</p>
+          {(kakaoChatUrl || links.blog) && (
+            <p className="mt-3 flex gap-3">
+              {kakaoChatUrl && <a href={kakaoChatUrl} target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#FEE500] px-3 py-1 text-xs font-bold text-[#191919]">카카오톡 상담</a>}
+              {links.blog && <a href={links.blog} target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#03C75A] px-3 py-1 text-xs font-bold text-white">네이버 블로그</a>}
+            </p>
+          )}
         </div>
         <div>
           <p className="font-bold text-white/90">함께하는 곳</p>

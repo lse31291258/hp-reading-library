@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import QuickMenu from "@/components/QuickMenu";
 import TopButton from "@/components/TopButton";
+import KakaoButton from "@/components/KakaoButton";
 import { siteName, slogan } from "@/data/site";
 
 const noto = Noto_Sans_KR({ variable: "--font-noto", subsets: ["latin"], weight: ["400", "500", "700"] });
@@ -23,6 +24,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main className="flex-1 pt-16 lg:pt-20">{children}</main>
         <Footer />
         <QuickMenu />
+        <KakaoButton />
         <TopButton />
       </body>
     </html>
