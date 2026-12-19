@@ -10,8 +10,7 @@ import LearningMethod from "@/components/LearningMethod";
 import Textbooks from "@/components/Textbooks";
 import ReadingStairs from "@/components/ReadingStairs";
 import QuizGallery from "@/components/QuizGallery";
-import DailySteps from "@/components/DailySteps";
-import { hero, benefits, dailyProcess, philosophy, promises } from "@/data/home";
+import { hero, benefits, philosophy, promises } from "@/data/home";
 import { gallery, headline2026, news, results2026 } from "@/data/pages";
 import { reviews } from "@/data/reviews";
 import ContactActions from "@/components/ContactActions";
@@ -72,20 +71,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 하루 한 시간 */}
-      <section className="py-20 lg:py-28">
-        <div className="container-site">
-          <SectionTitle eyebrow="ONE HOUR A DAY" title="매일 한 시간, 이렇게 읽어요" desc="아이 수준과 성향에 맞춰 선생님이 과정을 조절합니다." />
-          <DailySteps items={dailyProcess} />
-          <div className="mt-10 text-center">
-            <Link href="/program" className="inline-block rounded-full border-2 border-gold px-6 py-3 font-bold text-ink">프로그램 자세히 보기 →</Link>
-          </div>
-        </div>
-      </section>
-
       {/* 학습 방식 · 자체 제작 교재 (자세한 내용은 /program) */}
-      <LearningMethod />
-      <Textbooks />
+      {/* 하루 한 시간(8단계) + 전체 학습 과정(13단계)을 탭으로 합침 */}
+      <LearningMethod className="bg-white" showProgramLink />
+      <Textbooks className="bg-mist" />
 
       {/* 오늘도 퀴즈 통과! — 아이들 사진 (얼굴은 이모티콘으로 가림) */}
       <QuizGallery />
