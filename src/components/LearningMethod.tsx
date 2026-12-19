@@ -1,8 +1,7 @@
 "use client";
 // 학습 방식: 탭 두 개 — [하루 한 시간] 8단계 / [전체 학습 과정] 13단계 (메인 · 프로그램 페이지 공용)
-// 두 탭 모두 가운데 학원 내부 사진 + 단계가 화살표로 사각형 테두리를 도는 사이클
+// 두 탭 모두 가운데 영상 + 단계가 화살표로 사각형 테두리를 도는 사이클
 // PC·태블릿: 사각형 바깥에 단계 이름 / 휴대폰: 사각형에는 아이콘·번호만, 아래에 단계 목록
-import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import SectionTitle from "@/components/SectionTitle";
@@ -10,8 +9,8 @@ import { dailyProcess } from "@/data/home";
 import { learningSteps, stepGroups } from "@/data/program";
 import { dailyIcons, methodIcons } from "@/components/stepIcons";
 
-// 가운데에 넣을 학원 내부 사진 (다른 사진으로 바꾸려면 이 줄만 고치면 됩니다)
-const centerPhoto = { src: "/images/library-2.jpg", alt: "해리포터 읽는 영어도서관 내부 — 개인 열람석이 줄지어 있는 모습" };
+// 가운데 영상: 소리 없이 자동 반복 재생 (영상을 바꾸려면 public/videos 파일과 이 줄만 고치면 됩니다)
+const centerVideo = { src: "/videos/reading-class.mp4", poster: "/videos/reading-class.jpg", label: "노트북 앞에서 영어로 이야기하는 학생 영상" };
 
 type Step = { no: number; head: string; sub: string; color: string; icon: string[]; chip: string; tip?: string };
 
@@ -48,7 +47,7 @@ const RW = R.x2 - R.x1, RH = R.y2 - R.y1;
 const PERI = 2 * (RW + RH);
 const START = RW / 2; // 1단계는 윗변 가운데에서 시작, 시계 방향
 const DOT = 4.4; // 단계 원 반지름
-const PHOTO = { x1: 38, y1: 29, x2: 122, y2: 71 }; // 가운데 사진 자리 (그대로)
+const PHOTO = { x1: 38, y1: 29, x2: 122, y2: 71 }; // 가운데 영상 자리
 const CORNERS = [0, RW, RW + RH, 2 * RW + RH];
 const f = (n: number) => n.toFixed(2);
 
@@ -124,7 +123,7 @@ function Cycle({ steps, id }: { steps: Step[]; id: string }) {
         })}
       </svg>
 
-      {/* 가운데 학원 내부 사진 */}
+      {/* 가운데 영상 */}
       <div
         className="absolute overflow-hidden rounded-xl border-4 border-white shadow-lg md:rounded-2xl"
         style={{
@@ -134,7 +133,17 @@ function Cycle({ steps, id }: { steps: Step[]; id: string }) {
           height: `${((PHOTO.y2 - PHOTO.y1) / H) * 100}%`,
         }}
       >
-        <Image src={centerPhoto.src} alt={centerPhoto.alt} fill sizes="(max-width: 768px) 55vw, 560px" className="object-cover" />
+        <video
+          src={centerVideo.src}
+          poster={centerVideo.poster}
+          aria-label={centerVideo.label}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          className="absolute inset-0 h-full w-full object-cover object-[center_30%]"
+        />
         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-night/80 to-transparent px-2 pb-2 pt-6 text-center text-[10px] font-bold text-white sm:text-xs md:pb-4 md:text-sm">
           ↻ 한 권마다 다시 1단계로
         </div>
