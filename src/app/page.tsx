@@ -1,7 +1,7 @@
-// 메인 페이지 — 배너 → 교육 방향 4가지 → 영어독서의 장점(지그재그) → 하루 한 시간 → 2026 성과 → 후기 → 시설 → 소식 → 상담
+// 메인 페이지 — 첫 화면(사진 띠) → 교육 방향 4가지 → 영어독서의 장점(지그재그) → 하루 한 시간 → 2026 성과 → 후기 → 시설 → 소식 → 상담
 import Image from "next/image";
 import Link from "next/link";
-import BannerSlider from "@/components/BannerSlider";
+import HeroMarquee from "@/components/HeroMarquee";
 import CardSlider from "@/components/CardSlider";
 import Reveal from "@/components/Reveal";
 import SectionTitle from "@/components/SectionTitle";
@@ -12,7 +12,7 @@ import ReadingStairs from "@/components/ReadingStairs";
 import EnglishTime from "@/components/EnglishTime";
 import QuizGallery from "@/components/QuizGallery";
 import Timeline from "@/components/Timeline";
-import { banners, benefits, dailyProcess, philosophy, promises } from "@/data/home";
+import { hero, benefits, dailyProcess, philosophy, promises } from "@/data/home";
 import { gallery, headline2026, news, results2026 } from "@/data/pages";
 import { reviews } from "@/data/reviews";
 import ContactActions from "@/components/ContactActions";
@@ -20,7 +20,7 @@ import ContactActions from "@/components/ContactActions";
 export default function Home() {
   return (
     <>
-      <BannerSlider items={banners} />
+      <HeroMarquee {...hero} />
 
       {/* 약속 띠 */}
       <section className="border-b border-line bg-parchment">

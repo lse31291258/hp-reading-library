@@ -67,3 +67,30 @@ export const dailyProcess = [
 ];
 
 export const promises = ["숙제 지옥 없음", "레벨테스트 부담 없음", "영어공부 + 독서 습관 + 문해력", "문법 · 방학특강 병행", "수능 — 책보다 긴 지문은 없다"];
+
+// 첫 화면(사진 띠) — 기존 배너 4장의 문구와 링크를 그대로 옮겨 씀
+export const hero = {
+  eyebrow: banners[0].eyebrow,
+  title: banners[0].title,
+  text: banners[0].text,
+  bottomTitle: banners[1].title.replace("\n", " "),
+  bottomText: banners[1].text,
+  links: banners.filter((b) => b.href && b.cta).map((b) => ({ label: b.cta!, href: b.href! })),
+  photos: [
+    { src: "/images/quiz/quiz-1.jpg", alt: "퀴즈를 통과한 학생" },
+    { src: "/images/library-2.jpg", alt: "개인 열람석이 줄지어 있는 도서관 내부" },
+    { src: "/images/quiz/quiz-2.jpg", alt: "퀴즈를 통과한 학생", top: true },
+    { src: "/images/quiz/quiz-3.jpg", alt: "퀴즈를 통과한 학생" },
+    { src: "/images/reading.jpg", alt: "헤드폰을 끼고 원서를 들으며 읽는 학생" },
+    { src: "/images/quiz/quiz-4.jpg", alt: "퀴즈를 통과한 학생", top: true },
+    { src: "/images/quiz/quiz-5.jpg", alt: "퀴즈를 통과한 학생" },
+    { src: "/images/library-3.jpg", alt: "레벨별로 정리된 원서 책장" },
+    { src: "/images/quiz/quiz-6.jpg", alt: "퀴즈를 통과한 학생", top: true },
+    { src: "/images/quiz/quiz-7.jpg", alt: "퀴즈를 통과한 학생" },
+    { src: "/images/books.jpg", alt: "영어 원서" },
+    { src: "/images/quiz/quiz-8.jpg", alt: "퀴즈를 통과한 학생" },
+    { src: "/images/quiz/quiz-9.jpg", alt: "퀴즈를 통과한 학생" },
+    { src: "/images/library-1.jpg", alt: "책장과 열람석이 있는 복도" },
+    { src: "/images/quiz/quiz-10.jpg", alt: "퀴즈를 통과한 학생" },
+  ],
+};
