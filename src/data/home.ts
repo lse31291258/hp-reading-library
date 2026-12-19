@@ -3,6 +3,14 @@
 export type Banner = { eyebrow: string; title: string; text: string; image?: string; href?: string; cta?: string };
 export const banners: Banner[] = [
   {
+    eyebrow: "30년 영어책 읽기 지도 전문",
+    title: "오직 한 아이를 위한\n영어책 읽기",
+    text: "아이 한 명 한 명의 수준과 속도에 맞춰, 영어책이 국어처럼 편해질 때까지 함께 읽습니다.",
+    image: "/images/library-3.jpg",
+    href: "/about#teachers",
+    cta: "원장님 · 선생님 소개",
+  },
+  {
     eyebrow: "HAPPY ENGLISH READING",
     title: "영어는 많이 읽는 사람이\n이기는 게임",
     text: "숙제 지옥도, 레벨테스트도 없이 — 매일 한 시간, 원서를 한글책처럼 편안하게 읽습니다.",

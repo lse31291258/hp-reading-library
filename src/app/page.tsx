@@ -5,10 +5,12 @@ import BannerSlider from "@/components/BannerSlider";
 import CardSlider from "@/components/CardSlider";
 import Reveal from "@/components/Reveal";
 import SectionTitle from "@/components/SectionTitle";
-import { director } from "@/data/teachers";
+import { director, directorBadge } from "@/data/teachers";
 import LearningMethod from "@/components/LearningMethod";
 import Textbooks from "@/components/Textbooks";
 import ReadingStairs from "@/components/ReadingStairs";
+import EnglishTime from "@/components/EnglishTime";
+import QuizGallery from "@/components/QuizGallery";
 import Timeline from "@/components/Timeline";
 import { banners, benefits, dailyProcess, philosophy, promises } from "@/data/home";
 import { gallery, headline2026, news, results2026 } from "@/data/pages";
@@ -48,6 +50,9 @@ export default function Home() {
       {/* 독서 계단 — 영어독서가 문법·독해·쓰기로 이어짐 */}
       <ReadingStairs />
 
+      {/* 영어가 국어로 바뀌는 시간 — 학원의 생각 */}
+      <EnglishTime />
+
       {/* 영어독서의 장점 — 좌우 지그재그 */}
       <section className="bg-mist py-20 lg:py-28">
         <div className="container-site">
@@ -84,6 +89,9 @@ export default function Home() {
       {/* 학습 방식 · 자체 제작 교재 (자세한 내용은 /program) */}
       <LearningMethod />
       <Textbooks />
+
+      {/* 오늘도 퀴즈 통과! — 아이들 사진 (얼굴은 이모티콘으로 가림) */}
+      <QuizGallery />
 
       {/* 2026 성과 */}
       <section className="bg-night py-20 text-white lg:py-28">
@@ -135,7 +143,7 @@ export default function Home() {
             <p className="font-display text-sm tracking-widest text-gold">FROM THE DIRECTOR</p>
             <h2 className="mt-2 text-3xl font-bold">원장님 인사</h2>
             <blockquote className="mt-6 text-lg leading-8 text-ink/80">&ldquo;{director.message}&rdquo;</blockquote>
-            <p className="mt-4 font-bold">— {director.role} {director.name}</p>
+            <p className="mt-4 font-bold">— {director.role} {director.name} <span className="ml-1 text-sm font-medium text-gold">· {directorBadge}</span></p>
             <Link href="/about#teachers" className="mt-8 inline-block rounded-full bg-night px-6 py-3 font-bold text-gold">원장님 · 선생님 소개 보기 →</Link>
           </div>
         </div>
