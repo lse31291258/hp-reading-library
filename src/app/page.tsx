@@ -2,7 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import HeroMarquee from "@/components/HeroMarquee";
-import CardSlider from "@/components/CardSlider";
+import ReviewCarousel from "@/components/ReviewCarousel";
 import Reveal from "@/components/Reveal";
 import SectionTitle from "@/components/SectionTitle";
 import { director, directorBadge } from "@/data/teachers";
@@ -97,16 +97,16 @@ export default function Home() {
       <section className="bg-parchment py-20 lg:py-28">
         <div className="container-site">
           <SectionTitle eyebrow="REVIEWS" title="학부모님 후기" desc="학부모님이 직접 써 주신 글입니다." />
-          <CardSlider>
+          <ReviewCarousel>
             {reviews.map((r) => (
               <Link key={r.id} href={`/reviews/${r.id}`} className="flex h-full flex-col rounded-2xl bg-white p-6 shadow-sm transition hover:-translate-y-1">
                 {r.level && <p className="mb-2 inline-block self-start rounded-full bg-gold-light px-3 py-1 text-xs font-bold">{r.level}</p>}
                 <h3 className="font-bold leading-snug">{r.title}</h3>
-                <p className="mt-3 line-clamp-4 flex-1 text-sm leading-6 text-ink/70">{r.body[0]}</p>
+                <div className="mt-3 flex-1"><p className="line-clamp-4 text-sm leading-6 text-ink/70">{r.body[0]}</p></div>
                 <p className="mt-4 text-xs text-ink/50">{r.who}</p>
               </Link>
             ))}
-          </CardSlider>
+          </ReviewCarousel>
         </div>
       </section>
 
