@@ -19,6 +19,8 @@ export default function HeroMarquee({
   photos,
   bottomTitle,
   bottomText,
+  bottomHighlight,
+  bottomNote,
   links,
 }: {
   eyebrow: string;
@@ -27,6 +29,8 @@ export default function HeroMarquee({
   photos: HeroPhoto[];
   bottomTitle: string;
   bottomText: string;
+  bottomHighlight?: string;
+  bottomNote?: string;
   links: HeroLink[];
 }) {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -151,8 +155,19 @@ export default function HeroMarquee({
 
       {/* 아래 소개 글 */}
       <section className="mx-auto max-w-2xl px-4 pb-12 pt-2 text-center sm:px-6 sm:pb-16">
-        <p className="text-lg font-bold text-ink sm:text-xl md:text-2xl">{bottomTitle}</p>
-        <p className="mt-2 break-keep text-base leading-relaxed text-ink/80 sm:text-lg md:text-xl">{bottomText}</p>
+        <p className="break-keep text-xl font-bold text-ink sm:text-2xl md:text-3xl">{bottomTitle}</p>
+        <p className="mt-2 break-keep text-base leading-relaxed text-ink/80 sm:text-lg md:text-xl">
+          {bottomHighlight && bottomText.includes(bottomHighlight) ? (
+            <>
+              {bottomText.split(bottomHighlight)[0]}
+              <b className="text-gold">{bottomHighlight}</b>
+              {bottomText.split(bottomHighlight).slice(1).join(bottomHighlight)}
+            </>
+          ) : (
+            bottomText
+          )}
+        </p>
+        {bottomNote && <p className="mt-3 break-keep text-sm leading-relaxed text-ink/60 sm:text-base">{bottomNote}</p>}
         <div className="mt-6 flex flex-col flex-wrap items-center justify-center gap-4 sm:mt-8 sm:flex-row sm:gap-8">
           {links.map((l) => (
             <Link

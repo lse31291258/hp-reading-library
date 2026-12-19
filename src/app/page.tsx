@@ -9,7 +9,6 @@ import { director, directorBadge } from "@/data/teachers";
 import LearningMethod from "@/components/LearningMethod";
 import Textbooks from "@/components/Textbooks";
 import ReadingStairs from "@/components/ReadingStairs";
-import EnglishTime from "@/components/EnglishTime";
 import QuizGallery from "@/components/QuizGallery";
 import Timeline from "@/components/Timeline";
 import { hero, benefits, dailyProcess, philosophy, promises } from "@/data/home";
@@ -50,8 +49,6 @@ export default function Home() {
       {/* 독서 계단 — 영어독서가 문법·독해·쓰기로 이어짐 */}
       <ReadingStairs />
 
-      {/* 영어가 국어로 바뀌는 시간 — 학원의 생각 */}
-      <EnglishTime />
 
       {/* 영어독서의 장점 — 좌우 지그재그 */}
       <section className="bg-mist py-20 lg:py-28">

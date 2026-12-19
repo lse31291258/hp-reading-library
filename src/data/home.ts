@@ -73,8 +73,11 @@ export const hero = {
   eyebrow: banners[0].eyebrow,
   title: banners[0].title,
   text: banners[0].text,
-  bottomTitle: banners[1].title.replace("\n", " "),
-  bottomText: banners[1].text,
+  // 아래 소개 글 — 「영어가 국어로 바뀌는 시간」 섹션의 글을 옮겨 씀 (그 섹션은 메인에서 뺌)
+  bottomTitle: "영어가 국어로 바뀌는 시간",
+  bottomText: "6세부터 9세까지, 540일! 하루 30분씩 책 읽기",
+  bottomHighlight: "540일!",
+  bottomNote: "매일 조금씩 읽은 영어책이 쌓이면, 영어는 공부가 아니라 국어처럼 편한 말이 됩니다.",
   links: banners.filter((b) => b.href && b.cta).map((b) => ({ label: b.cta!, href: b.href! })),
   photos: [
     { src: "/images/quiz/quiz-1.jpg", alt: "퀴즈를 통과한 학생" },
