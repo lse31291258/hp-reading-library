@@ -80,14 +80,14 @@ export default function Home() {
       <QuizGallery />
 
       {/* 2026 성과 */}
-      <section className="bg-night py-20 text-white lg:py-28">
-        <div className="container-site">
+      <section className="bg-night py-10 text-white lg:py-14">
+        <div className="container-site [&>div:first-child]:mb-6">
           <SectionTitle eyebrow="2026 RESULTS" title={headline2026.title} light />
-          <Reveal className="mx-auto max-w-2xl rounded-3xl border border-gold/50 bg-white/5 p-8 text-center">
+          <Reveal className="mx-auto max-w-2xl rounded-3xl border border-gold/50 bg-white/5 px-8 py-5 text-center">
             <p className="text-white/60">{headline2026.school} · {headline2026.name}</p>
             <p className="mt-3 text-2xl font-bold text-gold lg:text-3xl">&ldquo;{headline2026.quote}&rdquo;</p>
           </Reveal>
-          <div className="mt-10 text-center">
+          <div className="mt-6 text-center">
             <Link href="/results" className="inline-block rounded-full bg-gold px-6 py-3 font-bold text-night">성과 더 보기 →</Link>
           </div>
         </div>
