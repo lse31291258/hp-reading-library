@@ -19,7 +19,7 @@ export const links = {
   // 네이버 블로그 주소 (예: "https://blog.naver.com/아이디")
   blog: "https://blog.naver.com/readmore_",
   // 영어문해력 진단 시스템 주소 (비어 있으면 버튼이 "준비 중"으로 보임)
-  diagnosis: "",
+  diagnosis: "https://osori.org/",
   // 카카오톡 채널 주소 (예: "https://pf.kakao.com/_AbCdE"). 채팅 주소는 자동으로 만들어집니다.
   kakaoChannel: "",
 };

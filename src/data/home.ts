@@ -5,7 +5,7 @@ export const banners: Banner[] = [
   {
     eyebrow: "30년 영어책 읽기 지도 전문",
     title: "오직 한 아이를 위한\n영어책 읽기",
-    text: "아이 한 명 한 명의 수준과 속도에 맞춰, 영어책이 국어처럼 편해질 때까지 함께 읽습니다.",
+    text: "아이 한 명 한 명의 수준과 속도에 맞춰, 영어책이 국어처럼\n편해질 때까지 함께 읽습니다.",
     image: "/images/library-3.jpg",
     href: "/about#teachers",
     cta: "원장님 · 선생님 소개",

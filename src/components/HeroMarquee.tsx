@@ -109,7 +109,16 @@ export default function HeroMarquee({
         <h1 className="mx-auto mt-3 max-w-3xl whitespace-pre-line text-4xl font-bold leading-[1.15] tracking-tight text-ink sm:text-5xl md:text-6xl lg:text-7xl">
           {title}
         </h1>
-        <p className="mx-auto mt-4 max-w-xl break-keep text-base leading-relaxed text-ink/80 sm:mt-6 sm:text-lg md:text-xl">{text}</p>
+        <p className="mx-auto mt-4 max-w-2xl break-keep text-base leading-relaxed text-ink/80 sm:mt-6 sm:text-lg md:text-xl">
+          {/* 줄바꿈(\n)은 PC·태블릿에서만 적용, 모바일은 자연스럽게 이어서 */}
+          {text.split("\n").map((line, k) => (
+            <span key={k}>
+              {k > 0 && <br className="hidden sm:inline" />}
+              {k > 0 && " "}
+              {line}
+            </span>
+          ))}
+        </p>
       </section>
 
       {/* 사진 띠 */}
