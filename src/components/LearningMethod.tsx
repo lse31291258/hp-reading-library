@@ -3,7 +3,7 @@
 // 두 탭 모두 가운데 영상 + 단계가 화살표로 사각형 테두리를 도는 사이클
 // PC·태블릿: 사각형 바깥에 단계 이름 / 휴대폰: 사각형에는 아이콘·번호만, 아래에 단계 목록
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import SectionTitle from "@/components/SectionTitle";
 import { dailyProcess } from "@/data/home";
 import { learningSteps, stepGroups } from "@/data/program";
@@ -65,6 +65,74 @@ const at = (d: number) => {
 
 // 단계 이름을 원 바깥쪽에 놓기 (윗변은 위, 오른쪽 변은 오른쪽, 아랫변은 아래, 왼쪽 변은 왼쪽)
 const side = (x: number, y: number) => (y <= R.y1 + 0.5 ? "top" : y >= R.y2 - 0.5 ? "bottom" : x >= R.x2 - 0.5 ? "right" : "left");
+
+// 가운데 영상: 처음엔 소리 없이 자동 반복 재생 → 가운데 재생 버튼을 누르면 처음부터 소리와 함께 재생
+// (브라우저는 소리 나는 자동 재생을 막기 때문에, 소리는 버튼을 눌러야 들려요)
+function CenterVideo() {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [sound, setSound] = useState(false);
+  const [started, setStarted] = useState(false); // 재생 버튼을 한 번 눌렀는지
+
+  const playWithSound = () => {
+    const v = ref.current;
+    if (!v) return;
+    v.muted = false;
+    v.currentTime = 0;
+    void v.play();
+    setSound(true);
+    setStarted(true);
+  };
+  const toggleMute = () => {
+    const v = ref.current;
+    if (!v) return;
+    v.muted = !v.muted;
+    setSound(!v.muted);
+  };
+
+  return (
+    <>
+      <video
+        ref={ref}
+        src={centerVideo.src}
+        poster={centerVideo.poster}
+        aria-label={centerVideo.label}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        className="absolute inset-0 h-full w-full object-cover object-[center_30%]"
+      />
+      {!started ? (
+        <button
+          type="button"
+          onClick={playWithSound}
+          aria-label="소리와 함께 영상 보기"
+          className="group absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-night/10 transition hover:bg-night/25"
+        >
+          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white/90 text-night shadow-lg transition group-hover:scale-110 md:h-16 md:w-16">
+            <svg viewBox="0 0 24 24" className="ml-1 h-6 w-6 md:h-8 md:w-8" fill="currentColor" aria-hidden>
+              <path d="M8 5v14l11-7z" />
+            </svg>
+          </span>
+          <span className="rounded-full bg-night/70 px-3 py-1 text-[10px] font-bold text-white sm:text-xs md:text-sm">소리와 함께 보기</span>
+        </button>
+      ) : (
+        <button
+          type="button"
+          onClick={toggleMute}
+          aria-label={sound ? "소리 끄기" : "소리 켜기"}
+          className="absolute right-2 top-2 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-night/70 text-white shadow transition hover:bg-night md:right-3 md:top-3 md:h-10 md:w-10"
+        >
+          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="M11 5 6 9H2v6h4l5 4z" />
+            {sound ? <path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" /> : <path d="m22 9-6 6M16 9l6 6" />}
+          </svg>
+        </button>
+      )}
+    </>
+  );
+}
 
 function Cycle({ steps, id }: { steps: Step[]; id: string }) {
   const n = steps.length;
@@ -133,17 +201,7 @@ function Cycle({ steps, id }: { steps: Step[]; id: string }) {
           height: `${((PHOTO.y2 - PHOTO.y1) / H) * 100}%`,
         }}
       >
-        <video
-          src={centerVideo.src}
-          poster={centerVideo.poster}
-          aria-label={centerVideo.label}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          className="absolute inset-0 h-full w-full object-cover object-[center_30%]"
-        />
+        <CenterVideo />
         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-night/80 to-transparent px-2 pb-2 pt-6 text-center text-[10px] font-bold text-white sm:text-xs md:pb-4 md:text-sm">
           ↻ 한 권마다 다시 1단계로
         </div>
