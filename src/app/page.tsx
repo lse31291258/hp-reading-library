@@ -14,6 +14,7 @@ import { hero, benefits, philosophy, promises } from "@/data/home";
 import { gallery, headline2026, news } from "@/data/pages";
 import { reviews } from "@/data/reviews";
 import ContactActions from "@/components/ContactActions";
+import { links } from "@/data/site";
 
 export default function Home() {
   return (
@@ -74,10 +75,25 @@ export default function Home() {
       {/* 학습 방식 · 자체 제작 교재 (자세한 내용은 /program) */}
       {/* 하루 한 시간(8단계) + 전체 학습 과정(13단계)을 탭으로 합침 */}
       <LearningMethod className="bg-white" showProgramLink />
-      <Textbooks className="bg-mist" />
 
       {/* 오늘도 퀴즈 통과! — 아이들 사진 (얼굴은 이모티콘으로 가림) */}
       <QuizGallery />
+
+      {/* 영어문해력 진단 시스템 (외부 사이트 연결) */}
+      <section className="bg-night py-14 text-white lg:py-20">
+        <div className="container-site text-center [&>div:first-child]:mb-0">
+          <SectionTitle eyebrow="READING DIAGNOSIS" title="영어문해력 진단 시스템" desc="우리 아이의 영어 읽기 수준, 지금 바로 확인해 보세요." light />
+          <div className="mt-8">
+            {links.diagnosis ? (
+              <a href={links.diagnosis} target="_blank" rel="noopener noreferrer" className="inline-block rounded-full bg-gold px-8 py-3 font-bold text-night transition hover:brightness-110">진단하러 가기 →</a>
+            ) : (
+              <span className="inline-block rounded-full border border-white/30 px-8 py-3 font-bold text-white/60">준비 중입니다</span>
+            )}
+          </div>
+        </div>
+      </section>
+
+      <Textbooks className="bg-mist" />
 
       {/* 2026 성과 */}
       <section className="bg-night py-10 text-white lg:py-14">
