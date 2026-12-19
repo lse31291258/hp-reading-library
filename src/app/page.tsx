@@ -8,6 +8,7 @@ import SectionTitle from "@/components/SectionTitle";
 import { director } from "@/data/teachers";
 import LearningMethod from "@/components/LearningMethod";
 import Textbooks from "@/components/Textbooks";
+import ReadingStairs from "@/components/ReadingStairs";
 import Timeline from "@/components/Timeline";
 import { banners, benefits, dailyProcess, philosophy, promises } from "@/data/home";
 import { gallery, headline2026, news, results2026 } from "@/data/pages";
@@ -43,6 +44,9 @@ export default function Home() {
           </ul>
         </div>
       </section>
+
+      {/* 독서 계단 — 영어독서가 문법·독해·쓰기로 이어짐 */}
+      <ReadingStairs />
 
       {/* 영어독서의 장점 — 좌우 지그재그 */}
       <section className="bg-mist py-20 lg:py-28">
