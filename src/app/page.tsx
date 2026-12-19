@@ -33,9 +33,10 @@ export default function Home() {
         <div className="container-site">
           <SectionTitle eyebrow="OUR PHILOSOPHY" title="행복한 영어 책 읽기" desc="재미있고 쉽게, 영어를 잘할 수 있는 길이 있습니다." />
           <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {philosophy.map((p) => (
+            {philosophy.map((p, i) => (
               <li key={p.no}>
-                <Reveal className="h-full rounded-2xl border border-line p-7">
+                {/* 1번부터 차례로 앞으로 튀어나옴 */}
+                <Reveal pop delay={i * 0.3} className="h-full rounded-2xl border border-line bg-white p-7">
                   <p className="font-display text-3xl font-bold text-gold">{p.no}</p>
                   <h3 className="mt-3 text-lg font-bold">{p.title}</h3>
                   <p className="mt-2 text-sm leading-6 text-ink/70">{p.text}</p>
