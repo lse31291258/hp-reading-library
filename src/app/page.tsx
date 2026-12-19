@@ -11,7 +11,7 @@ import Textbooks from "@/components/Textbooks";
 import ReadingStairs from "@/components/ReadingStairs";
 import QuizGallery from "@/components/QuizGallery";
 import { hero, benefits, philosophy, promises } from "@/data/home";
-import { gallery, headline2026, news, results2026 } from "@/data/pages";
+import { gallery, headline2026, news } from "@/data/pages";
 import { reviews } from "@/data/reviews";
 import ContactActions from "@/components/ContactActions";
 
@@ -87,14 +87,6 @@ export default function Home() {
             <p className="text-white/60">{headline2026.school} · {headline2026.name}</p>
             <p className="mt-3 text-2xl font-bold text-gold lg:text-3xl">&ldquo;{headline2026.quote}&rdquo;</p>
           </Reveal>
-          <ul className="mx-auto mt-8 grid max-w-3xl gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {results2026.map((r) => (
-              <li key={r.school} className="rounded-xl bg-white/10 px-5 py-4">
-                <p className="text-sm text-white/60">🏅 {r.school} · {r.name}</p>
-                <p className="mt-1 font-bold text-gold">{r.result}</p>
-              </li>
-            ))}
-          </ul>
           <div className="mt-10 text-center">
             <Link href="/results" className="inline-block rounded-full bg-gold px-6 py-3 font-bold text-night">성과 더 보기 →</Link>
           </div>
