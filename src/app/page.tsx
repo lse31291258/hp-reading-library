@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import HeroMarquee from "@/components/HeroMarquee";
 import ReviewCarousel from "@/components/ReviewCarousel";
+import PhilosophyCards from "@/components/PhilosophyCards";
 import Reveal from "@/components/Reveal";
 import SectionTitle from "@/components/SectionTitle";
 import { director, directorBadge } from "@/data/teachers";
@@ -32,18 +33,8 @@ export default function Home() {
       <section className="py-20 lg:py-28">
         <div className="container-site">
           <SectionTitle eyebrow="OUR PHILOSOPHY" title="행복한 영어 책 읽기" desc="재미있고 쉽게, 영어를 잘할 수 있는 길이 있습니다." />
-          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {philosophy.map((p, i) => (
-              <li key={p.no}>
-                {/* 1번부터 차례로 앞으로 튀어나옴 */}
-                <Reveal pop delay={i * 0.3} className="h-full rounded-2xl border border-line bg-white p-7">
-                  <p className="font-display text-3xl font-bold text-gold">{p.no}</p>
-                  <h3 className="mt-3 text-lg font-bold">{p.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-ink/70">{p.text}</p>
-                </Reveal>
-              </li>
-            ))}
-          </ul>
+          {/* 1번부터 차례로 앞으로 튀어나왔다가 3초 뒤 제자리 (반복) */}
+          <PhilosophyCards items={philosophy} />
         </div>
       </section>
 

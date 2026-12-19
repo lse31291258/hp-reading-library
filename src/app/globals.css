@@ -22,11 +22,7 @@ body { color: var(--color-ink); background: #fff; }
 /* 스크롤하면 나타나는 효과 */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
 .reveal.is-visible { opacity: 1; transform: none; }
-/* 앞으로 튀어나오기: 작고 멀리 있다가 살짝 크게 튀어나온 뒤 제자리 */
-.reveal-pop { transform: perspective(800px) translateZ(-260px) translateY(30px) scale(.7); box-shadow: 0 0 0 rgba(27,36,64,0);
-  transition: opacity .6s ease, transform .8s cubic-bezier(.34,1.56,.64,1), box-shadow .8s ease; }
-.reveal-pop.is-visible { transform: none; box-shadow: 0 18px 40px -18px rgba(27,36,64,.35); }
 @media (prefers-reduced-motion: reduce) {
-  .reveal, .reveal-pop { opacity: 1; transform: none; transition: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
   html { scroll-behavior: auto; }
 }
