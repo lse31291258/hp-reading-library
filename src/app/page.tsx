@@ -10,7 +10,7 @@ import LearningMethod from "@/components/LearningMethod";
 import Textbooks from "@/components/Textbooks";
 import ReadingStairs from "@/components/ReadingStairs";
 import QuizGallery from "@/components/QuizGallery";
-import Timeline from "@/components/Timeline";
+import DailySteps from "@/components/DailySteps";
 import { hero, benefits, dailyProcess, philosophy, promises } from "@/data/home";
 import { gallery, headline2026, news, results2026 } from "@/data/pages";
 import { reviews } from "@/data/reviews";
@@ -76,7 +76,7 @@ export default function Home() {
       <section className="py-20 lg:py-28">
         <div className="container-site">
           <SectionTitle eyebrow="ONE HOUR A DAY" title="매일 한 시간, 이렇게 읽어요" desc="아이 수준과 성향에 맞춰 선생님이 과정을 조절합니다." />
-          <Timeline items={dailyProcess} color="#c9a227" />
+          <DailySteps items={dailyProcess} />
           <div className="mt-10 text-center">
             <Link href="/program" className="inline-block rounded-full border-2 border-gold px-6 py-3 font-bold text-ink">프로그램 자세히 보기 →</Link>
           </div>
