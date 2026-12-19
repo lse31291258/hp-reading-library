@@ -13,7 +13,7 @@ export default function TopButton() {
     <button
       type="button"
       onClick={() => window.scrollTo({ top: 0 })}
-      className="fixed bottom-20 right-4 z-40 rounded-md bg-gold px-4 py-2 font-display text-sm font-bold text-night shadow-lg lg:bottom-10 lg:right-10"
+      className="fixed bottom-6 right-4 z-40 rounded-md bg-gold px-4 py-2 font-display text-sm font-bold text-night shadow-lg lg:bottom-10 lg:right-10"
     >
       TOP ↑
     </button>

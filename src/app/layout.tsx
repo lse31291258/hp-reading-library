@@ -3,7 +3,6 @@ import { Cinzel, Noto_Sans_KR } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import QuickMenu from "@/components/QuickMenu";
 import TopButton from "@/components/TopButton";
 import KakaoButton from "@/components/KakaoButton";
 import { siteName, slogan } from "@/data/site";
@@ -19,11 +18,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ko" className={`${noto.variable} ${cinzel.variable} antialiased`}>
-      <body className="min-h-screen flex flex-col pb-14 lg:pb-0">
+      <body className="min-h-screen flex flex-col">
         <Header />
         <main className="flex-1 pt-16 lg:pt-20">{children}</main>
         <Footer />
-        <QuickMenu />
         <KakaoButton />
         <TopButton />
       </body>

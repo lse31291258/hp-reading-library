@@ -1,4 +1,4 @@
-// 퀵메뉴: 모바일 하단 탭바 (PC 오른쪽 QUICK 상자는 사용자 요청으로 뺌)
+// 퀵메뉴: 지금은 사용하지 않음 (PC QUICK 상자·모바일 하단 바로가기 줄 모두 사용자 요청으로 뺌). 다시 쓰려면 layout.tsx에 <QuickMenu /> 추가
 import SmartLink from "@/components/SmartLink";
 import { quickMenu } from "@/data/site";
 
