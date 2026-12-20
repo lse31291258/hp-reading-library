@@ -170,10 +170,10 @@ export default function Home() {
       </section>
 
       {/* 상담 */}
-      <section className="bg-gold py-16 text-center text-night">
+      <section className="bg-[#f2d35b] py-16 text-center text-night">
         <div className="container-site">
           <p className="text-2xl font-bold lg:text-3xl">우리 아이에게 맞는 책, 상담으로 시작하세요</p>
-          <div className="mt-6"><ContactActions /></div>
+          <div className="mt-6"><ContactActions kakaoInsteadOfPhone /></div>
         </div>
       </section>
     </>
