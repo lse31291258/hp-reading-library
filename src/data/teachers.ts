@@ -27,14 +27,14 @@ export const teachers: Person[] = [
     role: "문법 · 수능 · 내신 전문",
     name: "서유진",
     photo: "/images/teacher-seo-2.jpg",
-    message: "[아이들에게 전하는 한마디를 알려주세요]",
-    career: ["문법 · 수능 · 내신 지도", "[경력]"],
+    message: "",
+    career: [],
   },
   {
     role: "영어독서 전문 지도",
     name: "성미리",
     photo: "/images/teacher-sung-2.jpg",
-    message: "[아이들에게 전하는 한마디를 알려주세요]",
-    career: ["영어독서 지도", "[경력]"],
+    message: "",
+    career: [],
   },
 ];

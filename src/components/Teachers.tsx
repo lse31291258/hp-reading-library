@@ -48,10 +48,12 @@ export default function Teachers() {
               <div className="p-6">
                 <p className="text-sm font-bold text-gold">{t.role}</p>
                 <h3 className="mt-1 text-xl font-bold">{t.name}</h3>
-                <p className="mt-3 text-ink/70">{t.message}</p>
-                <ul className="mt-4 space-y-1 text-sm text-ink/60">
-                  {t.career.map((c) => <li key={c}>· {c}</li>)}
-                </ul>
+                {t.message && <p className="mt-3 text-ink/70">{t.message}</p>}
+                {t.career.length > 0 && (
+                  <ul className="mt-4 space-y-1 text-sm text-ink/60">
+                    {t.career.map((c) => <li key={c}>· {c}</li>)}
+                  </ul>
+                )}
               </div>
             </Reveal>
           ))}
