@@ -41,7 +41,7 @@ export default function Teachers() {
           </div>
         </Reveal>
 
-        <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mx-auto mt-10 grid max-w-4xl gap-6 sm:grid-cols-2">
           {teachers.map((t, i) => (
             <Reveal key={i} className="overflow-hidden rounded-2xl bg-white shadow-sm">
               <div className="relative aspect-[4/3]"><Avatar p={t} /></div>
