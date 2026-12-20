@@ -79,6 +79,13 @@ export const news = [
   },
 ];
 
+// 메인 "책으로 가득한 공간" 사진 (첫 번째는 왼쪽에 크게)
+export const libraryPhotos = [
+  { src: "/images/hero/main-1.jpg", alt: "레벨별 원서가 가득한 원목 책장" },
+  { src: "/images/hero/main-4.jpg", alt: "원서 책장과 개인 열람석" },
+  { src: "/images/hero/main-5.jpg", alt: "유리문 너머로 보이는 열람실과 복도 책장" },
+];
+
 export const gallery = [
   { src: "/images/library-2.jpg", alt: "개인 열람석이 줄지어 있는 도서관 내부" },
   { src: "/images/library-3.jpg", alt: "레벨별로 정리된 원서 책장" },

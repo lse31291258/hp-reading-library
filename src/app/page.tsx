@@ -12,7 +12,7 @@ import Textbooks from "@/components/Textbooks";
 import ReadingStairs from "@/components/ReadingStairs";
 import QuizGallery from "@/components/QuizGallery";
 import { hero, benefits, philosophy, promises } from "@/data/home";
-import { gallery, headline2026, news } from "@/data/pages";
+import { libraryPhotos, headline2026, news } from "@/data/pages";
 import { reviews } from "@/data/reviews";
 import ContactActions from "@/components/ContactActions";
 import { links } from "@/data/site";
@@ -137,10 +137,10 @@ export default function Home() {
       <section className="py-20 lg:py-28">
         <div className="container-site">
           <SectionTitle eyebrow="OUR LIBRARY" title="책으로 가득한 공간" desc="레벨별로 정리된 원서와 혼자 집중할 수 있는 개인 열람석" />
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:grid-rows-2">
-            {gallery.slice(0, 5).map((g, i) => (
-              <div key={g.src} className={`relative overflow-hidden rounded-xl ${i === 0 ? "col-span-2 row-span-2 aspect-square md:aspect-auto" : "aspect-[4/3]"}`}>
-                <Image src={g.src} alt={g.alt} fill sizes="(max-width: 768px) 50vw, 25vw" className="object-cover" />
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-[2fr_3fr] md:grid-rows-2">
+            {libraryPhotos.map((g, i) => (
+              <div key={g.src} className={`relative overflow-hidden rounded-xl ${i === 0 ? "col-span-2 aspect-[4/3] md:col-span-1 md:row-span-2 md:aspect-auto" : "aspect-[4/3] md:aspect-[16/9]"}`}>
+                <Image src={g.src} alt={g.alt} fill sizes={i === 0 ? "(max-width: 768px) 100vw, 40vw" : "(max-width: 768px) 50vw, 60vw"} className="object-cover" />
               </div>
             ))}
           </div>
