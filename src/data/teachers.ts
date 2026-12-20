@@ -15,7 +15,7 @@ export const directorBadge = "30년 영어책 읽기 지도 전문";
 export const director: Person = {
   role: "원장",
   name: "고영하",
-  photo: "/images/director-ko.jpg",
+  photo: "/images/director-ko-2.jpg",
   message:
     "모든 교육의 바탕은 독서입니다. 아이가 스스로 책을 펼치는 즐거움을 알게 되면, 영어는 공부가 아니라 매일 쓰는 언어가 됩니다. 한 아이 한 아이의 속도에 맞춰 오래 함께 읽겠습니다.",
   career: ["30년 영어책 읽기 지도 전문", "[학력을 알려주세요]", "[자격 · 연구 활동을 알려주세요]"],
