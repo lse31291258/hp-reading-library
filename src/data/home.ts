@@ -85,7 +85,7 @@ export const hero = {
     { src: "/images/hero/main-3.jpg", alt: "초록 의자와 개인 열람석이 줄지어 있는 도서관" },
     { src: "/images/hero/main-4.jpg", alt: "원서 책장과 개인 열람석" },
     { src: "/images/hero/main-5.jpg", alt: "유리문 너머로 보이는 열람실과 복도 책장" },
-    { src: "/images/hero/main-6.jpg", alt: "서점에서 책을 고르는 아이" },
+    { src: "/images/hero/main-6b.jpg", alt: "책상 위에 펼쳐 놓은 영어 원서들" },
     { src: "/images/hero/main-7.jpg", alt: "워크북과 함께 준비된 리더스 원서" },
     { src: "/images/hero/main-8.jpg", alt: "새로 들어온 원서를 소개하는 NEW ARRIVALS 코너" },
   ],
