@@ -41,7 +41,6 @@ export default function Home() {
       {/* 독서 계단 — 영어독서가 문법·독해·쓰기로 이어짐 */}
       <ReadingStairs />
 
-
       {/* 영어독서의 장점 — 좌우 지그재그 */}
       <section className="bg-mist py-20 lg:py-28">
         <div className="container-site">
@@ -64,26 +63,26 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 학습 방식 · 자체 제작 교재 (자세한 내용은 /program) */}
-      {/* 하루 한 시간(8단계) + 전체 학습 과정(13단계)을 탭으로 합침 */}
-      <LearningMethod className="bg-white" showProgramLink />
-
-      {/* 오늘도 퀴즈 통과! — 아이들 사진 (얼굴은 이모티콘으로 가림) */}
-      <QuizGallery />
-
-      {/* 영어문해력 진단 시스템 (외부 사이트 연결) */}
+      {/* AI 영어 진단 시스템 (오소리, 외부 사이트 연결) */}
       <section className="bg-night py-14 text-white lg:py-20">
         <div className="container-site text-center [&>div:first-child]:mb-0">
-          <SectionTitle eyebrow="READING DIAGNOSIS" title="영어문해력 진단 시스템" desc="우리 아이의 영어 읽기 수준, 지금 바로 확인해 보세요." light />
+          <SectionTitle eyebrow="READING DIAGNOSIS" title="AI 영어 진단 시스템" desc="우리 아이의 영어 읽기 수준, 지금 바로 확인해 보세요." light />
           <div className="mt-8">
             {links.diagnosis ? (
-              <a href={links.diagnosis} target="_blank" rel="noopener noreferrer" className="inline-block rounded-full bg-gold px-8 py-3 font-bold text-night transition hover:brightness-110">진단하러 가기 →</a>
+              <a href={links.diagnosis} target="_blank" rel="noopener noreferrer" className="inline-block rounded-full bg-gold px-8 py-3 font-bold text-night transition hover:brightness-110">오소리 가기 →</a>
             ) : (
               <span className="inline-block rounded-full border border-white/30 px-8 py-3 font-bold text-white/60">준비 중입니다</span>
             )}
           </div>
         </div>
       </section>
+
+      {/* 학습 방식 · 자체 제작 교재 (자세한 내용은 /program) */}
+      {/* 하루 한 시간(8단계) + 전체 학습 과정(13단계)을 탭으로 합침 */}
+      <LearningMethod className="bg-white" showProgramLink />
+
+      {/* 오늘도 퀴즈 통과! — 아이들 사진 (얼굴은 이모티콘으로 가림) */}
+      <QuizGallery />
 
       <Textbooks className="bg-mist" />
 
