@@ -66,7 +66,7 @@ export default function Home() {
       {/* AI 영어 진단 시스템 (오소리, 외부 사이트 연결) */}
       <section className="bg-night py-14 text-white lg:py-20">
         <div className="container-site text-center [&>div:first-child]:mb-0">
-          <SectionTitle eyebrow="READING DIAGNOSIS" title="AI 영어 진단 시스템" desc="우리 아이의 영어 읽기 수준, 지금 바로 확인해 보세요." light />
+          <SectionTitle eyebrow="READING DIAGNOSIS" title="AI 영어 진단 시스템" desc={"우리 아이의 영어 읽기 수준,\n지금 바로 확인해 보세요."} light />
           <div className="mt-8">
             {links.diagnosis ? (
               <a href={links.diagnosis} target="_blank" rel="noopener noreferrer" className="inline-block rounded-full bg-gold px-8 py-3 font-bold text-night transition hover:brightness-110">오소리 가기 →</a>
